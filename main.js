@@ -115,11 +115,11 @@ function handleResponsiveLayout() {
   if (window.innerWidth <= 700) {
     hamburger.style.display = "block";
     ul.style.display = "none";
-    const cards = containerOfCards.querySelectorAll("div"); // all divs inside
+    const cards = containerOfCards.querySelectorAll("div");
 
     containerOfCards.style.flexDirection = "column";
     cards.forEach((card) => {
-      card.style.width = "50%"; // each card almost full width
+      card.style.width = "50%";
       card.style.height = "auto";
     });
   } else {
