@@ -34,7 +34,7 @@ ul.style.gap = "5rem";
 ul.style.fontSize = "1.7rem";
 ul.style.fontWeight = "900";
 ul.style.paddingRight = "4rem";
-ul.style.listStyle = "none"; // removes bullets
+ul.style.listStyle = "none";
 navBar.appendChild(ul);
 
 //create hamburger bar
@@ -117,9 +117,21 @@ function handleResponsiveLayout() {
     ul.style.display = "none";
     const cards = containerOfCards.querySelectorAll("div");
 
+    hamburger.addEventListener("click", () => {
+      if (ul.style.display === "none") {
+        ul.style.display = "flex";
+        ul.style.flexDirection = "row"; // stacked for mobile
+        ul.style.gap = "1rem";
+        navBar.style.display = "block";
+      } else {
+        ul.style.display = "none";
+      }
+      navBar.appendChild(ul2);
+    });
+
     containerOfCards.style.flexDirection = "column";
     cards.forEach((card) => {
-      card.style.width = "50%";
+      card.style.width = "70%";
       card.style.height = "auto";
     });
   } else {
